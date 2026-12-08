@@ -19,7 +19,7 @@ public class DoctorDBHelper extends SQLiteOpenHelper {
     public static final String COLUMN_LICENSE = "license_number";
     public static final String COLUMN_NAME = "name";
     public static final String COLUMN_PHONE = "phone";
-    public static final String COLUMN_VERIFICATION_STATUS = "verification_status"; // 0: Unverified, 1: Verified
+    public static final String COLUMN_VERIFICATION_STATUS = "verification_status"; // 0: Pending, 1: Approved, 2: Rejected
     public static final String COLUMN_PROFILE_SETUP = "profile_setup";
 
     public static final String TABLE_AVAILABILITY = "doctor_availability";
@@ -78,7 +78,7 @@ public class DoctorDBHelper extends SQLiteOpenHelper {
         values.put(COLUMN_SALT, salt);
         values.put(COLUMN_SPECIALIZATION, specialization);
         values.put(COLUMN_LICENSE, licenseNumber);
-        values.put(COLUMN_VERIFICATION_STATUS, 0);
+        values.put(COLUMN_VERIFICATION_STATUS, 0); // 0 = Pending
         values.put(COLUMN_PROFILE_SETUP, 0);
         return db.insert(TABLE_DOCTORS, null, values);
     }
@@ -108,6 +108,30 @@ public class DoctorDBHelper extends SQLiteOpenHelper {
         return db.query(TABLE_DOCTORS, null,
                 COLUMN_ID + "=?",
                 new String[]{String.valueOf(id)}, null, null, null);
+    }
+
+    public Cursor getAllDoctors() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.query(TABLE_DOCTORS, null, null, null, null, null, null);
+    }
+
+    public boolean deleteDoctor(long id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int rows = db.delete(TABLE_DOCTORS, COLUMN_ID + "=?", new String[]{String.valueOf(id)});
+        return rows > 0;
+    }
+
+    public int getDoctorCount() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_DOCTORS, null);
+        int count = 0;
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
+            cursor.close();
+        }
+        return count;
     }
 
     public boolean updateProfile(long id, String name, String phone, String specialization, String licenseNumber) {

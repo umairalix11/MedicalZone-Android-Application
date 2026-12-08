@@ -129,6 +129,30 @@ public class PatientDBHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(id)}, null, null, null);
     }
 
+    public Cursor getAllPatients() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.query(TABLE_PATIENTS, null, null, null, null, null, null);
+    }
+
+    public boolean deletePatient(long id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int rows = db.delete(TABLE_PATIENTS, COLUMN_ID + "=?", new String[]{String.valueOf(id)});
+        return rows > 0;
+    }
+
+    public int getPatientCount() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_PATIENTS, null);
+        int count = 0;
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                count = cursor.getInt(0);
+            }
+            cursor.close();
+        }
+        return count;
+    }
+
     public boolean updateProfile(long id, String name, String phone, String age, String gender) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();

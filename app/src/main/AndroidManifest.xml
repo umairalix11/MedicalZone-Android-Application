@@ -104,6 +104,16 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".ChatbotActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".HealthTipsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".DoctorAuthActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

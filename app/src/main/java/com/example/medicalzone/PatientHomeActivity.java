@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -31,8 +30,8 @@ public class PatientHomeActivity extends AppCompatActivity {
         cardPharmacy.setOnClickListener(v -> startActivity(new Intent(this, BuyMedicinesActivity.class)));
         cardLabTests.setOnClickListener(v -> startActivity(new Intent(this, LabTestsActivity.class)));
         cardReports.setOnClickListener(v -> startActivity(new Intent(this, ViewReportActivity.class)));
-        cardChatbot.setOnClickListener(v -> Toast.makeText(this, "AI Chatbot coming soon", Toast.LENGTH_SHORT).show());
-        cardHealthTips.setOnClickListener(v -> Toast.makeText(this, "Health Tips coming soon", Toast.LENGTH_SHORT).show());
+        cardChatbot.setOnClickListener(v -> startActivity(new Intent(this, ChatbotActivity.class)));
+        cardHealthTips.setOnClickListener(v -> startActivity(new Intent(this, HealthTipsActivity.class)));
 
         Button btnNavHome = findViewById(R.id.btnNavHome);
         Button btnNavAppointments = findViewById(R.id.btnNavAppointments);

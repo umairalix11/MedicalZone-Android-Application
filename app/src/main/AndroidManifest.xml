@@ -84,6 +84,26 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".LabTestsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".LabTestDetailsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ViewReportActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".PdfViewerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".DoctorAuthActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

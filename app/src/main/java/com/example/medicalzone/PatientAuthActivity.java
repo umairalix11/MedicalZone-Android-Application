@@ -75,7 +75,7 @@ public class PatientAuthActivity extends AppCompatActivity {
                     Toast.makeText(this, "Login successful", Toast.LENGTH_SHORT).show();
 
                     if (profileSetup) {
-                        startActivity(new Intent(this, PatientDashboardActivity.class));
+                        startActivity(new Intent(this, PatientHomeActivity.class));
                     } else {
                         startActivity(new Intent(this, PatientProfileSetupActivity.class));
                     }

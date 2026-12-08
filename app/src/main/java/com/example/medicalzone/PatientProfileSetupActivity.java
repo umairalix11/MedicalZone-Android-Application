@@ -42,7 +42,7 @@ public class PatientProfileSetupActivity extends AppCompatActivity {
             boolean success = dbHelper.updateProfile(userId, name, phone, age, gender);
             if (success) {
                 Toast.makeText(this, "Profile setup complete", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(this, PatientDashboardActivity.class));
+                startActivity(new Intent(this, PatientHomeActivity.class));
                 finish();
             } else {
                 Toast.makeText(this, "Failed to update profile", Toast.LENGTH_SHORT).show();

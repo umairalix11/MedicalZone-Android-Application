@@ -115,6 +115,20 @@ public class DoctorDBHelper extends SQLiteOpenHelper {
         return db.query(TABLE_DOCTORS, null, null, null, null, null, null);
     }
 
+    public Cursor getApprovedDoctors() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.query(TABLE_DOCTORS, null,
+                COLUMN_VERIFICATION_STATUS + "=?",
+                new String[]{"1"}, null, null, null);
+    }
+
+    public Cursor getDoctorsBySpecialization(String specialization) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.query(TABLE_DOCTORS, null,
+                COLUMN_VERIFICATION_STATUS + "=? AND " + COLUMN_SPECIALIZATION + "=?",
+                new String[]{"1", specialization}, null, null, null);
+    }
+
     public boolean deleteDoctor(long id) {
         SQLiteDatabase db = this.getWritableDatabase();
         int rows = db.delete(TABLE_DOCTORS, COLUMN_ID + "=?", new String[]{String.valueOf(id)});

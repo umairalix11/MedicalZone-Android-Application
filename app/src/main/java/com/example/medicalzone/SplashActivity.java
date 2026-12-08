@@ -32,7 +32,7 @@ public class SplashActivity extends AppCompatActivity {
                     dbHelper.close();
 
                     if (profileSetup) {
-                        startActivity(new Intent(this, PatientDashboardActivity.class));
+                        startActivity(new Intent(this, PatientHomeActivity.class));
                     } else {
                         startActivity(new Intent(this, PatientProfileSetupActivity.class));
                     }

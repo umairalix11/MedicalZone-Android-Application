@@ -44,6 +44,26 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".PatientHomeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".AppointmentBookingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".AppointmentsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".NotificationsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".DoctorAuthActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

@@ -165,6 +165,16 @@ public class PatientDBHelper extends SQLiteOpenHelper {
         return rows > 0;
     }
 
+    public boolean isAppointmentBooked(long doctorId, String date, String time) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLE_APPOINTMENTS, null,
+                COLUMN_APP_DOCTOR_ID + "=? AND " + COLUMN_APP_DATE + "=? AND " + COLUMN_APP_TIME + "=? AND " + COLUMN_APP_STATUS + "!=?",
+                new String[]{String.valueOf(doctorId), date, time, "CANCELLED"}, null, null, null);
+        boolean exists = (cursor != null && cursor.getCount() > 0);
+        if (cursor != null) cursor.close();
+        return exists;
+    }
+
     public long addAppointment(long patientId, long doctorId, String date, String time, String status) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -180,7 +190,7 @@ public class PatientDBHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         return db.query(TABLE_APPOINTMENTS, null,
                 COLUMN_APP_PATIENT_ID + "=?",
-                new String[]{String.valueOf(patientId)}, null, null, null);
+                new String[]{String.valueOf(patientId)}, null, null, COLUMN_APP_ID + " DESC");
     }
 
     public long addOrder(long patientId, String itemsSummary, double totalPrice, String status, String date) {
@@ -198,6 +208,6 @@ public class PatientDBHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         return db.query(TABLE_ORDERS, null,
                 COLUMN_ORDER_PATIENT_ID + "=?",
-                new String[]{String.valueOf(patientId)}, null, null, null);
+                new String[]{String.valueOf(patientId)}, null, null, COLUMN_ORDER_ID + " DESC");
     }
 }

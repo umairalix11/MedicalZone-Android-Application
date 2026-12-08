@@ -193,6 +193,36 @@ public class PatientDBHelper extends SQLiteOpenHelper {
                 new String[]{String.valueOf(patientId)}, null, null, COLUMN_APP_ID + " DESC");
     }
 
+    public Cursor getAppointmentsForDoctor(long doctorId) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.query(TABLE_APPOINTMENTS, null,
+                COLUMN_APP_DOCTOR_ID + "=?",
+                new String[]{String.valueOf(doctorId)}, null, null, COLUMN_APP_ID + " DESC");
+    }
+
+    public Cursor getAppointmentById(long appointmentId) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        return db.query(TABLE_APPOINTMENTS, null,
+                COLUMN_APP_ID + "=?",
+                new String[]{String.valueOf(appointmentId)}, null, null, null);
+    }
+
+    public boolean updateAppointmentStatus(long appointmentId, String status) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_APP_STATUS, status);
+        int rows = db.update(TABLE_APPOINTMENTS, values, COLUMN_APP_ID + "=?", new String[]{String.valueOf(appointmentId)});
+        return rows > 0;
+    }
+
+    public Cursor getAssignedPatientsForDoctor(long doctorId) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        String query = "SELECT DISTINCT p.* FROM " + TABLE_PATIENTS + " p " +
+                "INNER JOIN " + TABLE_APPOINTMENTS + " a ON p." + COLUMN_ID + " = a." + COLUMN_APP_PATIENT_ID +
+                " WHERE a." + COLUMN_APP_DOCTOR_ID + " = ?";
+        return db.rawQuery(query, new String[]{String.valueOf(doctorId)});
+    }
+
     public long addOrder(long patientId, String itemsSummary, double totalPrice, String status, String date) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();

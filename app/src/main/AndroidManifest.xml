@@ -79,6 +79,11 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".PatientsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".AdminAuthActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

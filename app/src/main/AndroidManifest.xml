@@ -64,6 +64,26 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".BuyMedicinesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".MedicineDetailsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".CartActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".OrderConfirmationActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
             android:name=".DoctorAuthActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

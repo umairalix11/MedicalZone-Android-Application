@@ -28,7 +28,7 @@ public class PatientHomeActivity extends AppCompatActivity {
         CardView cardHealthTips = findViewById(R.id.cardHealthTips);
 
         cardDoctors.setOnClickListener(v -> startActivity(new Intent(this, AppointmentBookingActivity.class)));
-        cardPharmacy.setOnClickListener(v -> Toast.makeText(this, "Pharmacy module coming soon", Toast.LENGTH_SHORT).show());
+        cardPharmacy.setOnClickListener(v -> startActivity(new Intent(this, BuyMedicinesActivity.class)));
         cardLabTests.setOnClickListener(v -> Toast.makeText(this, "Lab Tests module coming soon", Toast.LENGTH_SHORT).show());
         cardReports.setOnClickListener(v -> Toast.makeText(this, "Reports module coming soon", Toast.LENGTH_SHORT).show());
         cardChatbot.setOnClickListener(v -> Toast.makeText(this, "AI Chatbot coming soon", Toast.LENGTH_SHORT).show());

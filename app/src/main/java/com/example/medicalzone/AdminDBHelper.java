@@ -7,19 +7,21 @@ import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
 
 public class AdminDBHelper extends SQLiteOpenHelper {
-    private static final String DATABASE_NAME = "medicalzone_admin.db";
+    private static final String DATABASE_NAME = "medicalzone_admin_module.db";
     private static final int DATABASE_VERSION = 1;
 
     public static final String TABLE_ADMINS = "admins";
     public static final String COLUMN_ID = "id";
     public static final String COLUMN_EMAIL = "email";
-    public static final String COLUMN_PASSWORD = "password";
+    public static final String COLUMN_PASSWORD_HASH = "password_hash";
+    public static final String COLUMN_SALT = "salt";
 
-    private static final String TABLE_CREATE =
+    private static final String CREATE_TABLE_ADMINS =
             "CREATE TABLE " + TABLE_ADMINS + " (" +
                     COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
                     COLUMN_EMAIL + " TEXT UNIQUE, " +
-                    COLUMN_PASSWORD + " TEXT" +
+                    COLUMN_PASSWORD_HASH + " TEXT, " +
+                    COLUMN_SALT + " TEXT" +
                     ");";
 
     public AdminDBHelper(Context context) {
@@ -28,11 +30,15 @@ public class AdminDBHelper extends SQLiteOpenHelper {
 
     @Override
     public void onCreate(SQLiteDatabase db) {
-        db.execSQL(TABLE_CREATE);
-        // Seed default admin row
+        db.execSQL(CREATE_TABLE_ADMINS);
+        // Seed default admin row with hashed password
+        String salt = SecurityUtils.generateSalt();
+        String hash = SecurityUtils.hashPassword("admin123", salt);
+
         ContentValues values = new ContentValues();
         values.put(COLUMN_EMAIL, "admin@medicalzone.com");
-        values.put(COLUMN_PASSWORD, "admin123");
+        values.put(COLUMN_PASSWORD_HASH, hash);
+        values.put(COLUMN_SALT, salt);
         db.insert(TABLE_ADMINS, null, values);
     }
 
@@ -42,10 +48,30 @@ public class AdminDBHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
-    public Cursor checkAdmin(String email, String password) {
+    public Cursor checkAdmin(String email, String rawPassword) {
         SQLiteDatabase db = this.getReadableDatabase();
-        return db.query(TABLE_ADMINS, null,
-                COLUMN_EMAIL + "=? AND " + COLUMN_PASSWORD + "=?",
-                new String[]{email, password}, null, null, null);
+        Cursor cursor = db.query(TABLE_ADMINS, null,
+                COLUMN_EMAIL + "=?",
+                new String[]{email}, null, null, null);
+        if (cursor != null && cursor.moveToFirst()) {
+            int hashIdx = cursor.getColumnIndex(COLUMN_PASSWORD_HASH);
+            int saltIdx = cursor.getColumnIndex(COLUMN_SALT);
+            if (hashIdx != -1 && saltIdx != -1) {
+                String storedHash = cursor.getString(hashIdx);
+                String storedSalt = cursor.getString(saltIdx);
+                if (SecurityUtils.verifyPassword(rawPassword, storedHash, storedSalt)) {
+                    return cursor;
+                }
+            }
+            cursor.close();
+        }
+        return null;
+    }
+
+    public boolean verifyDoctorStatus(Context context, long doctorId, int status) {
+        DoctorDBHelper doctorDBHelper = new DoctorDBHelper(context);
+        boolean result = doctorDBHelper.updateVerificationStatus(doctorId, status);
+        doctorDBHelper.close();
+        return result;
     }
 }

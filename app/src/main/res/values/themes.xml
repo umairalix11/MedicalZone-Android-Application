@@ -1,8 +1,10 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
     <style name="Base.Theme.MedicalZone" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/medical_primary</item>
+        <item name="colorPrimaryDark">@color/medical_primary_dark</item>
+        <item name="colorSecondary">@color/medical_secondary</item>
+        <item name="android:windowBackground">@color/medical_background</item>
     </style>
 
     <style name="Theme.MedicalZone" parent="Base.Theme.MedicalZone" />

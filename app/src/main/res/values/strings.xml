@@ -1,3 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">MedicalZone</string>
+    <string name="tagline">Doctors, labs and pharmacy in one place</string>
+    <string name="medical_disclaimer">MZ Assistant gives general guidance only. It is not a diagnosis. For emergencies call 1122.</string>
 </resources>

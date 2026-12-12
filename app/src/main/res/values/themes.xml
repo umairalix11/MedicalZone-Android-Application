@@ -1,11 +1,50 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.MedicalZone" parent="Theme.Material3.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/medical_primary</item>
-        <item name="colorPrimaryDark">@color/medical_primary_dark</item>
-        <item name="colorSecondary">@color/medical_secondary</item>
-        <item name="android:windowBackground">@color/medical_background</item>
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.MedicalZone" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/mz_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/mz_primary_light</item>
+        <item name="colorOnPrimaryContainer">@color/mz_primary_dark</item>
+        <item name="colorSecondary">@color/mz_accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/mz_primary_light</item>
+        <item name="colorOnSecondaryContainer">@color/mz_primary_dark</item>
+        <item name="colorTertiary">@color/mz_accent</item>
+        <item name="android:colorBackground">@color/mz_bg</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/mz_text</item>
+        <item name="colorOnSurfaceVariant">@color/mz_text_secondary</item>
+        <item name="colorOutline">@color/mz_outline</item>
+        <item name="colorError">@color/tint_red</item>
+        <item name="android:windowBackground">@color/mz_bg</item>
+        <item name="android:statusBarColor">@color/mz_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/white</item>
+        <item name="materialCardViewStyle">@style/Widget.MZ.Card</item>
+        <item name="textInputStyle">@style/Widget.MZ.TextInput</item>
+        <item name="materialButtonStyle">@style/Widget.MZ.Button</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.MZ.BottomSheet</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.MZ.Dialog</item>
     </style>
 
-    <style name="Theme.MedicalZone" parent="Base.Theme.MedicalZone" />
+    <style name="Theme.MedicalZone.Splash">
+        <item name="android:windowBackground">@color/mz_primary</item>
+        <item name="android:statusBarColor">@color/mz_primary_mid</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:navigationBarColor">@color/mz_primary_dark</item>
+    </style>
+
+    <style name="ThemeOverlay.MZ.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.MZ.BottomSheet</item>
+    </style>
+
+    <style name="Widget.MZ.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/white</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.MZ.SheetTop</item>
+    </style>
+
+    <style name="ThemeOverlay.MZ.Dialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.MZ.Dialog</item>
+        <item name="colorPrimary">@color/mz_primary</item>
+    </style>
 </resources>

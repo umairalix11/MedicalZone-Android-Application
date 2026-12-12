@@ -1,16 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-    <color name="medical_primary">#0066CC</color>
-    <color name="medical_primary_dark">#004999</color>
-    <color name="medical_secondary">#00ACC1</color>
-    <color name="medical_background">#F8F9FA</color>
-    <color name="medical_card_bg">#FFFFFF</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
-    <color name="divider_color">#E0E0E0</color>
-    <color name="success_color">#2E7D32</color>
-    <color name="warning_color">#F57C00</color>
-    <color name="danger_color">#C62828</color>
+    <!-- Brand -->
+    <color name="mz_primary">#0F766E</color>
+    <color name="mz_primary_dark">#134E4A</color>
+    <color name="mz_primary_mid">#14B8A6</color>
+    <color name="mz_primary_light">#CCFBF1</color>
+    <color name="mz_primary_soft">#F0FDFA</color>
+    <color name="mz_accent">#F97316</color>
+    <color name="mz_accent_light">#FFEDD5</color>
+
+    <!-- Neutrals -->
+    <color name="mz_bg">#F4F7F8</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="mz_text">#0F172A</color>
+    <color name="mz_text_secondary">#64748B</color>
+    <color name="mz_text_hint">#94A3B8</color>
+    <color name="mz_divider">#E2E8F0</color>
+    <color name="mz_outline">#CBD5E1</color>
+    <color name="mz_disabled_bg">#F1F5F9</color>
+    <color name="mz_white_20">#33FFFFFF</color>
+    <color name="mz_white_70">#B3FFFFFF</color>
+
+    <!-- Status -->
+    <color name="status_pending">#B45309</color>
+    <color name="status_pending_bg">#FEF3C7</color>
+    <color name="status_confirmed">#1D4ED8</color>
+    <color name="status_confirmed_bg">#DBEAFE</color>
+    <color name="status_completed">#15803D</color>
+    <color name="status_completed_bg">#DCFCE7</color>
+    <color name="status_cancelled">#B91C1C</color>
+    <color name="status_cancelled_bg">#FEE2E2</color>
+
+    <!-- Service tints (icon / background) -->
+    <color name="tint_blue">#0284C7</color>
+    <color name="tint_blue_bg">#E0F2FE</color>
+    <color name="tint_pink">#DB2777</color>
+    <color name="tint_pink_bg">#FCE7F3</color>
+    <color name="tint_violet">#7C3AED</color>
+    <color name="tint_violet_bg">#EDE9FE</color>
+    <color name="tint_amber">#D97706</color>
+    <color name="tint_amber_bg">#FEF3C7</color>
+    <color name="tint_green">#16A34A</color>
+    <color name="tint_green_bg">#DCFCE7</color>
+    <color name="tint_teal">#0F766E</color>
+    <color name="tint_teal_bg">#CCFBF1</color>
+    <color name="tint_red">#DC2626</color>
+    <color name="tint_red_bg">#FEE2E2</color>
+    <color name="star">#F59E0B</color>
 </resources>

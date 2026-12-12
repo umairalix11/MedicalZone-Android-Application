@@ -81,4 +81,4 @@ Tables: `patients, doctors, admins, appointments, medicines, cart, orders, lab_t
 * Language: **Java 11** source, Android SDK 34, min SDK 26
 * Build: Gradle 8.7, Kotlin DSL (`build.gradle.kts`), AGP 8.5.2
 * Libraries: AppCompat, Material Components 1.12, RecyclerView, CardView, ConstraintLayout
-* No internet needed at runtime; payment gateway and video calls are out of scope, as stated in the proposal.
+* No internet needed at runtime.

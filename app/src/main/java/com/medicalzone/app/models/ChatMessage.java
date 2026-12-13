@@ -9,10 +9,17 @@ public class ChatMessage {
     public final int sender;
     public final String text;
     public final long time;
+    /** Optional caption under the bubble, e.g. "ML · fever 92%". */
+    public final String meta;
 
     public ChatMessage(int sender, String text) {
+        this(sender, text, null);
+    }
+
+    public ChatMessage(int sender, String text, String meta) {
         this.sender = sender;
         this.text = text;
+        this.meta = meta;
         this.time = System.currentTimeMillis();
     }
 }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Camera photos for report scanning are written to the app's cache before OCR. -->
+<paths>
+    <cache-path name="scans" path="scans/" />
+</paths>

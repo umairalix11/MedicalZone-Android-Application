@@ -62,7 +62,8 @@ public class ChatAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
         if (holder instanceof BubbleHolder) {
             BubbleHolder h = (BubbleHolder) holder;
             h.text.setText(m.text);
-            h.time.setText(time.format(new Date(m.time)));
+            String stamp = time.format(new Date(m.time));
+            h.time.setText(m.meta == null ? stamp : stamp + "  ·  " + m.meta);
             // The newest bubble rises in from where it was sent.
             if (position == items.size() - 1) {
                 h.itemView.setAlpha(0f);

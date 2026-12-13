@@ -65,12 +65,19 @@ public class LabManager {
     }
 
     public long addReport(long patientId, String title, String testName, String date, String path) {
+        return addReport(patientId, title, testName, date, path, Report.SOURCE_LAB, null);
+    }
+
+    public long addReport(long patientId, String title, String testName, String date, String path,
+                          String source, String extractedText) {
         ContentValues v = new ContentValues();
         v.put("patient_id", patientId);
         v.put("title", title);
         v.put("test_name", testName);
         v.put("date", date);
         v.put("file_path", path);
+        v.put("source", source);
+        v.put("extracted_text", extractedText);
         return helper.getWritableDatabase().insert(DBHelperUtils.T_REPORTS, null, v);
     }
 
@@ -88,6 +95,8 @@ public class LabManager {
                 r.testName = DBHelperUtils.str(c, "test_name");
                 r.date = DBHelperUtils.str(c, "date");
                 r.filePath = DBHelperUtils.str(c, "file_path");
+                r.source = DBHelperUtils.str(c, "source");
+                r.extractedText = DBHelperUtils.str(c, "extracted_text");
                 if (new File(r.filePath).exists()) list.add(r);
             }
         } finally {

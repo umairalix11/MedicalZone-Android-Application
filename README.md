@@ -1,6 +1,6 @@
 # MedicalZone: Android App (Java)
 
-Integrated Healthcare, Appointment & E-Pharmacy mobile system, built to match the
+Integrated Healthcare, Appointment \& E-Pharmacy mobile system, built to match the
 BSCS Final Year Project proposal (Java · Android SDK · Material Design 3 · SQLite).
 
 ## Run it
@@ -14,12 +14,12 @@ BSCS Final Year Project proposal (Java · Android SDK · Material Design 3 · SQ
 
 ## Demo accounts (seeded on first launch)
 
-| Role | Login | Password |
-|---|---|---|
-| Admin | `admin` | `admin123` |
-| Doctor (verified) | `ayesha@medicalzone.pk` (any seeded doctor email) | `doctor123` |
-| Doctor (pending verification) | `omar@medicalzone.pk` | `doctor123` |
-| Patient | Register a new account in the app | — |
+|Role|Login|Password|
+|-|-|-|
+|Admin|`admin`|`admin123`|
+|Doctor (verified)|`ayesha@medicalzone.pk` (any seeded doctor email)|`doctor123`|
+|Doctor (pending verification)|`omar@medicalzone.pk`|`doctor123`|
+|Patient|Register a new account in the app|—|
 
 A new patient automatically gets one sample CBC report, so the PDF viewer can be tried immediately.
 
@@ -34,32 +34,32 @@ A new patient automatically gets one sample CBC report, so the PDF viewer can be
 
 ## Proposal → code mapping
 
-| Proposal module | Classes |
-|---|---|
-| Authentication & Onboarding | `auth.SplashActivity`, `auth.LoginRegisterActivity`, `auth.PatientAuthActivity`, `auth.DoctorAuthActivity`, `auth.AdminLoginActivity`, `auth.AuthBaseActivity` |
-| Patient Experience | `patient.PatientHomeActivity`, `patient.PatientProfileSetup`, `patient.ProfileActivity`, `patient.NotificationsActivity` |
-| Clinical Appointments | `appointments.AppointmentBookingActivity`, `appointments.AppointmentsActivity`, `adapters.DoctorAdapter`, `adapters.AppointmentAdapter` |
-| E-Pharmacy & Cart | `pharmacy.BuyMedicinesActivity`, `pharmacy.MedicineDetailsActivity`, `pharmacy.CartActivity`, `pharmacy.OrdersActivity` |
-| Diagnostics & PDF Viewer | `diagnostics.LabTestsActivity`, `diagnostics.LabTestDetailsActivity`, `diagnostics.ViewReportActivity`, `diagnostics.PdfViewerActivity`, `utils.ReportGenerator` |
-| Chatbot & Wellness | `chatbot.ChatbotActivity`, `chatbot.HealthTipsActivity`, `adapters.HealthTipAdapter`, `adapters.ChatAdapter`, `utils.ChatbotEngine` |
-| Doctor Clinical Portal | `doctor.DoctorDashboard`, `doctor.DoctorProfileSetup`, `doctor.PatientsActivity` |
-| Admin Governance | `admin.AdminDashboardActivity`, `admin.ManageDoctorsActivity`, `admin.ManagePatientsActivity`, `admin.ManageInventoryActivity`, `admin.AddInventoryActivity`, `admin.UpdateMedicineActivity` |
+|Proposal module|Classes|
+|-|-|
+|Authentication \& Onboarding|`auth.SplashActivity`, `auth.LoginRegisterActivity`, `auth.PatientAuthActivity`, `auth.DoctorAuthActivity`, `auth.AdminLoginActivity`, `auth.AuthBaseActivity`|
+|Patient Experience|`patient.PatientHomeActivity`, `patient.PatientProfileSetup`, `patient.ProfileActivity`, `patient.NotificationsActivity`|
+|Clinical Appointments|`appointments.AppointmentBookingActivity`, `appointments.AppointmentsActivity`, `adapters.DoctorAdapter`, `adapters.AppointmentAdapter`|
+|E-Pharmacy \& Cart|`pharmacy.BuyMedicinesActivity`, `pharmacy.MedicineDetailsActivity`, `pharmacy.CartActivity`, `pharmacy.OrdersActivity`|
+|Diagnostics \& PDF Viewer|`diagnostics.LabTestsActivity`, `diagnostics.LabTestDetailsActivity`, `diagnostics.ViewReportActivity`, `diagnostics.PdfViewerActivity`, `utils.ReportGenerator`|
+|Chatbot \& Wellness|`chatbot.ChatbotActivity`, `chatbot.HealthTipsActivity`, `adapters.HealthTipAdapter`, `adapters.ChatAdapter`, `utils.ChatbotEngine`|
+|Doctor Clinical Portal|`doctor.DoctorDashboard`, `doctor.DoctorProfileSetup`, `doctor.PatientsActivity`|
+|Admin Governance|`admin.AdminDashboardActivity`, `admin.ManageDoctorsActivity`, `admin.ManagePatientsActivity`, `admin.ManageInventoryActivity`, `admin.AddInventoryActivity`, `admin.UpdateMedicineActivity`|
 
 ### Persistence layer (`database` package)
 
-| Class | Responsibility |
-|---|---|
-| `DBHelperUtils` | Singleton `SQLiteOpenHelper`: schema, foreign keys (`ON DELETE CASCADE`), indexes, cursor helpers |
-| `SeedData` | Admin, 11 doctors, 15 medicines, 9 lab tests |
-| `PatientDBHelper` | Patient credentials, health profile, appointments, order history |
-| `DoctorDBHelper` | Doctor accounts, specializations, booked slots, doctor–patient mapping |
-| `AdminDBHelper` | Admin credentials and dashboard statistics |
-| `MedicineManager` | Storefront catalogue, cart, transactional checkout |
-| `InventoryManager` | Admin add / update / restock / delete |
-| `LabManager` | Lab tests, bookings, PDF reports |
-| `AlertsManager` | In-app notifications |
+|Class|Responsibility|
+|-|-|
+|`DBHelperUtils`|Singleton `SQLiteOpenHelper`: schema, foreign keys (`ON DELETE CASCADE`), indexes, cursor helpers|
+|`SeedData`|Admin, 11 doctors, 15 medicines, 9 lab tests|
+|`PatientDBHelper`|Patient credentials, health profile, appointments, order history|
+|`DoctorDBHelper`|Doctor accounts, specializations, booked slots, doctor–patient mapping|
+|`AdminDBHelper`|Admin credentials and dashboard statistics|
+|`MedicineManager`|Storefront catalogue, cart, transactional checkout|
+|`InventoryManager`|Admin add / update / restock / delete|
+|`LabManager`|Lab tests, bookings, PDF reports|
+|`AlertsManager`|In-app notifications|
 
-Tables: `patients, doctors, admins, appointments, medicines, cart, orders, lab_tests, lab_bookings, reports, notifications`.
+Tables: `patients, doctors, admins, appointments, medicines, cart, orders, lab\\\_tests, lab\\\_bookings, reports, notifications`.
 
 ## Security notes
 
@@ -81,4 +81,5 @@ Tables: `patients, doctors, admins, appointments, medicines, cart, orders, lab_t
 * Language: **Java 11** source, Android SDK 34, min SDK 26
 * Build: Gradle 8.7, Kotlin DSL (`build.gradle.kts`), AGP 8.5.2
 * Libraries: AppCompat, Material Components 1.12, RecyclerView, CardView, ConstraintLayout
-* No internet needed at runtime.
+* No internet needed at runtime (ML Kit's model is bundled in the APK).
+

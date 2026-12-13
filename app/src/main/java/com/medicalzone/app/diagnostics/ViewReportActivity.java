@@ -3,9 +3,12 @@ package com.medicalzone.app.diagnostics;
 import android.content.Intent;
 import android.os.Bundle;
 
+import android.view.View;
+
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.medicalzone.app.BaseActivity;
 import com.medicalzone.app.R;
 import com.medicalzone.app.adapters.ReportAdapter;
@@ -16,7 +19,7 @@ import com.medicalzone.app.utils.UiUtils;
 
 import java.util.List;
 
-/** List of the patient's diagnostic PDF reports. */
+/** The patient's PDF reports (lab and scanned), with a shortcut to scan a paper report. */
 public class ViewReportActivity extends BaseActivity {
     private ReportAdapter adapter;
     private RecyclerView recycler;
@@ -36,7 +39,14 @@ public class ViewReportActivity extends BaseActivity {
         });
         recycler.setAdapter(adapter);
         UiUtils.setupEmpty(findViewById(R.id.emptyState), R.drawable.ic_report, "No reports yet",
-                "Book a lab test and your PDF report will appear here.");
+                "Book a lab test, or scan an old paper report to keep it safe here.");
+
+        recycler.setPadding(0, UiUtils.dp(this, 4), 0, UiUtils.dp(this, 96));
+        ExtendedFloatingActionButton fab = findViewById(R.id.fabAdd);
+        fab.setText("Scan paper report");
+        fab.setIconResource(R.drawable.ic_scan);
+        fab.setVisibility(View.VISIBLE);
+        fab.setOnClickListener(v -> startActivity(new Intent(this, ScanReportActivity.class)));
     }
 
     @Override

@@ -65,7 +65,7 @@ public class PatientHomeActivity extends BaseActivity {
                 R.color.tint_blue, R.color.tint_blue_bg, LabTestsActivity.class);
         bindTile(R.id.tilePharmacy, "Pharmacy", "Cash on delivery", R.drawable.ic_pharmacy,
                 R.color.tint_pink, R.color.tint_pink_bg, BuyMedicinesActivity.class);
-        bindTile(R.id.tileReports, "My Reports", "PDF viewer", R.drawable.ic_report,
+        bindTile(R.id.tileReports, "My Reports", "View & scan", R.drawable.ic_report,
                 R.color.tint_violet, R.color.tint_violet_bg, ViewReportActivity.class);
         bindTile(R.id.tileBot, "Health Bot", "Ask anything", R.drawable.ic_bot,
                 R.color.tint_amber, R.color.tint_amber_bg, ChatbotActivity.class);

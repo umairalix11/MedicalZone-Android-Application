@@ -1,0 +1,65 @@
+text,label
+my husband suddenly has crushing pain in his chest,emergency
+abbu ko saans lene mein bohat mushkil ho rahi hai,emergency
+she passed out on the floor,emergency
+seene mein sakht dard ho raha hai,emergency
+salam alaikum,greeting
+hello is anyone here,greeting
+good morning doctor,greeting
+hey there,greeting
+mera bukhar 102 tak chala gaya,fever
+my son has had a fever all night,fever
+jism bohat garam hai aur kapkapi,fever
+temperature won't come down,fever
+sar mein shadeed dard hai,headache
+i get a migraine every week,headache
+my head is pounding,headache
+subah se sir dard hai,headache
+gala bohat kharab hai,cold_cough
+i can't stop coughing at night,cold_cough
+zukam aur cheenkein ho rahi hain,cold_cough
+my nose keeps running,cold_cough
+pait mein marod uth rahe hain,stomach
+i threw up twice today,stomach
+khana khane ke baad acidity hoti hai,stomach
+loose motions since morning,stomach
+mera bp 150 hai,blood_pressure
+is my blood pressure too high,blood_pressure
+bp control kaise karun,blood_pressure
+my bp drops when i stand up,blood_pressure
+sugar 200 aa gayi,diabetes
+what is a normal sugar level,diabetes
+diabetes mein kya khayen,diabetes
+my glucose reading is high,diabetes
+haathon par kharish ho rahi hai,skin
+pimples on my face,skin
+skin par laal daane,skin
+i have an itchy rash,skin
+mujhe skin specialist se appointment chahiye,appointment
+can i book a doctor for tomorrow,appointment
+doctor ka appointment lena hai,appointment
+i need to see a cardiologist,appointment
+panadol order karni hai,pharmacy
+can you deliver medicines to my home,pharmacy
+mera dawai ka order kab aayega,pharmacy
+i want to buy brufen,pharmacy
+cbc ki report dikhao,reports
+how do i book a lab test,reports
+meri test report kahan milegi,reports
+open my blood report,reports
+wazan kaise kam karun,diet
+what is a good diet for me,diet
+nashte mein kya khaun,diet
+how much water a day,diet
+mujhe raat bhar neend nahi aati,sleep
+i feel tired every day,sleep
+how many hours of sleep is enough,sleep
+bohat thakawat rehti hai,sleep
+mujhe bohat tension hai,stress
+i keep having panic attacks,stress
+dil ghabrata rehta hai,stress
+i feel depressed,stress
+shukriya doctor,thanks
+thanks for the help,thanks
+jazakallah khair,thanks
+ok bye,thanks

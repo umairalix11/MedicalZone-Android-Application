@@ -45,6 +45,7 @@
         <activity android:name=".diagnostics.LabTestDetailsActivity" android:exported="false" />
         <activity android:name=".diagnostics.ViewReportActivity" android:exported="false" />
         <activity android:name=".diagnostics.PdfViewerActivity" android:exported="false" />
+        <activity android:name=".diagnostics.ScanReportActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
 
         <!-- Chatbot & wellness -->
         <activity android:name=".chatbot.ChatbotActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
@@ -62,5 +63,16 @@
         <activity android:name=".admin.ManageInventoryActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".admin.AddInventoryActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".admin.UpdateMedicineActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
+
+        <!-- Lets the camera app write the report photo into our cache (no storage permission needed) -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
 </manifest>

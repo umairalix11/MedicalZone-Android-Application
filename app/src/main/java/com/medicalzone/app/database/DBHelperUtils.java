@@ -16,7 +16,8 @@ import com.medicalzone.app.utils.PasswordUtils;
  */
 public class DBHelperUtils extends SQLiteOpenHelper {
     private static final String DB_NAME = "medicalzone.db";
-    private static final int DB_VERSION = 1;
+    /** v1: initial schema. v2: reports.source + reports.extracted_text (paper report scanning). */
+    private static final int DB_VERSION = 2;
 
     public static final String T_PATIENTS = "patients";
     public static final String T_DOCTORS = "doctors";
@@ -89,7 +90,7 @@ public class DBHelperUtils extends SQLiteOpenHelper {
                 + "FOREIGN KEY(patient_id) REFERENCES patients(id) ON DELETE CASCADE, "
                 + "FOREIGN KEY(test_id) REFERENCES lab_tests(id) ON DELETE CASCADE)");
         db.execSQL("CREATE TABLE reports (id INTEGER PRIMARY KEY AUTOINCREMENT, patient_id INTEGER NOT NULL, "
-                + "title TEXT, test_name TEXT, date TEXT, file_path TEXT, "
+                + "title TEXT, test_name TEXT, date TEXT, file_path TEXT, source TEXT DEFAULT 'LAB', extracted_text TEXT, "
                 + "FOREIGN KEY(patient_id) REFERENCES patients(id) ON DELETE CASCADE)");
         db.execSQL("CREATE TABLE notifications (id INTEGER PRIMARY KEY AUTOINCREMENT, user_role TEXT, user_id INTEGER, "
                 + "title TEXT, message TEXT, created_at TEXT, is_read INTEGER DEFAULT 0)");
@@ -100,10 +101,11 @@ public class DBHelperUtils extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        String[] tables = {T_NOTIFICATIONS, T_REPORTS, T_LAB_BOOKINGS, T_LAB_TESTS, T_ORDERS, T_CART,
-                T_MEDICINES, T_APPOINTMENTS, T_ADMINS, T_DOCTORS, T_PATIENTS};
-        for (String t : tables) db.execSQL("DROP TABLE IF EXISTS " + t);
-        onCreate(db);
+        // Migrate step by step so existing users keep their data.
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE reports ADD COLUMN source TEXT DEFAULT 'LAB'");
+            db.execSQL("ALTER TABLE reports ADD COLUMN extracted_text TEXT");
+        }
     }
 
     // ---------- Shared cursor helpers ----------

@@ -1,0 +1,64 @@
+my husband suddenly has crushing pain in his chest	emergency	0.8422
+abbu ko saans lene mein bohat mushkil ho rahi hai	emergency	0.7572
+she passed out on the floor	emergency	0.1936
+seene mein sakht dard ho raha hai	emergency	0.8136
+salam alaikum	greeting	0.9569
+hello is anyone here	greeting	0.8312
+good morning doctor	greeting	0.8997
+hey there	greeting	0.9375
+mera bukhar 102 tak chala gaya	fever	0.8349
+my son has had a fever all night	fever	0.4809
+jism bohat garam hai aur kapkapi	fever	0.9219
+temperature won't come down	fever	0.7079
+sar mein shadeed dard hai	headache	0.9559
+i get a migraine every week	headache	0.5785
+my head is pounding	headache	0.9091
+subah se sir dard hai	headache	0.9217
+gala bohat kharab hai	cold_cough	0.9121
+i can't stop coughing at night	cold_cough	0.2687
+zukam aur cheenkein ho rahi hain	cold_cough	0.9118
+my nose keeps running	cold_cough	0.7296
+pait mein marod uth rahe hain	stomach	0.6728
+i threw up twice today	sleep	0.1335
+khana khane ke baad acidity hoti hai	stomach	0.7105
+loose motions since morning	stomach	0.6926
+mera bp 150 hai	blood_pressure	0.8576
+is my blood pressure too high	blood_pressure	0.9816
+bp control kaise karun	blood_pressure	0.5390
+my bp drops when i stand up	blood_pressure	0.4240
+sugar 200 aa gayi	diabetes	0.9710
+what is a normal sugar level	diabetes	0.8519
+diabetes mein kya khayen	diabetes	0.6863
+my glucose reading is high	diabetes	0.8354
+haathon par kharish ho rahi hai	skin	0.8230
+pimples on my face	skin	0.6564
+skin par laal daane	skin	0.9840
+i have an itchy rash	skin	0.9506
+mujhe skin specialist se appointment chahiye	appointment	0.9701
+can i book a doctor for tomorrow	appointment	0.9444
+doctor ka appointment lena hai	appointment	0.9964
+i need to see a cardiologist	appointment	0.7389
+panadol order karni hai	pharmacy	0.8392
+can you deliver medicines to my home	pharmacy	0.9221
+mera dawai ka order kab aayega	pharmacy	0.9372
+i want to buy brufen	pharmacy	0.4644
+cbc ki report dikhao	reports	0.9681
+how do i book a lab test	reports	0.9324
+meri test report kahan milegi	reports	0.9938
+open my blood report	reports	0.9060
+wazan kaise kam karun	diet	0.4389
+what is a good diet for me	diet	0.5407
+nashte mein kya khaun	diet	0.6652
+how much water a day	diet	0.5359
+mujhe raat bhar neend nahi aati	sleep	0.9514
+i feel tired every day	sleep	0.5428
+how many hours of sleep is enough	sleep	0.6609
+bohat thakawat rehti hai	sleep	0.8045
+mujhe bohat tension hai	stress	0.8882
+i keep having panic attacks	stress	0.7662
+dil ghabrata rehta hai	stress	0.9444
+i feel depressed	stress	0.8821
+shukriya doctor	thanks	0.4551
+thanks for the help	thanks	0.6524
+jazakallah khair	thanks	0.8758
+ok bye	thanks	0.9269

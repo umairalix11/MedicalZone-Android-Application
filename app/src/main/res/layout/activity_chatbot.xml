@@ -65,7 +65,7 @@
                     style="@style/Text.MZ.Caption"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Online · replies instantly"
+                    android:text="Online · on-device AI"
                     android:textColor="@color/tint_green"
                     android:textSize="12sp" />
             </LinearLayout>

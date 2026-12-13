@@ -22,10 +22,16 @@ import com.medicalzone.app.R;
 import com.medicalzone.app.adapters.ChatAdapter;
 import com.medicalzone.app.database.PatientDBHelper;
 import com.medicalzone.app.models.ChatMessage;
+import com.medicalzone.app.ml.IntentClassifier;
 import com.medicalzone.app.models.Patient;
 import com.medicalzone.app.utils.ChatbotEngine;
 
-/** Preliminary medical Q&A with quick replies and a typing indicator. */
+import java.util.Locale;
+
+/**
+ * Preliminary medical Q&A. Messages are classified by the on-device ML intent model
+ * (with keyword rules as a safety net), shown with quick replies and a typing indicator.
+ */
 public class ChatbotActivity extends BaseActivity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ChatbotEngine engine = new ChatbotEngine();
@@ -41,6 +47,7 @@ public class ChatbotActivity extends BaseActivity {
         setContentView(R.layout.activity_chatbot);
         setupToolbar("");
         status = findViewById(R.id.tvBotStatus);
+        IntentClassifier.preload(this);
 
         rv = findViewById(R.id.rvChat);
         LinearLayoutManager lm = new LinearLayoutManager(this);
@@ -97,16 +104,25 @@ public class ChatbotActivity extends BaseActivity {
             status.setText("typing…");
             scroll();
         }, 250);
+        // Classification takes well under a millisecond, so it can run on the main thread.
+        ChatbotEngine.Reply reply = engine.reply(text, IntentClassifier.peek());
+        String meta = reply.fromModel
+                ? String.format(Locale.US, "ML · %s %d%%", label(reply.intent), Math.round(reply.confidence * 100))
+                : null;
         // Reply time grows a little with answer length, like a person typing.
-        String reply = engine.reply(text);
-        long delay = 650 + Math.min(900, reply.length() * 3L);
+        long delay = 650 + Math.min(900, reply.text.length() * 3L);
         handler.postDelayed(() -> {
             adapter.removeTyping();
-            adapter.add(new ChatMessage(ChatMessage.BOT, reply));
-            status.setText("Online · replies instantly");
+            adapter.add(new ChatMessage(ChatMessage.BOT, reply.text, meta));
+            status.setText("Online · on-device AI");
             scroll();
             busy = false;
         }, delay);
+    }
+
+    /** "cold_cough" -> "cold cough" */
+    private static String label(String intent) {
+        return intent.replace('_', ' ');
     }
 
     private void scroll() {

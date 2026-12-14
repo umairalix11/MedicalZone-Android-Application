@@ -8,6 +8,7 @@ import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.medicalzone.app.R;
 import com.medicalzone.app.database.AlertsManager;
 import com.medicalzone.app.database.DoctorDBHelper;
+import com.medicalzone.app.database.GoogleSignInResult;
 import com.medicalzone.app.doctor.DoctorDashboard;
 import com.medicalzone.app.doctor.DoctorProfileSetup;
 import com.medicalzone.app.models.Doctor;
@@ -43,7 +44,9 @@ public class DoctorAuthActivity extends AuthBaseActivity {
         if (!validateLogin()) return;
         Doctor d = db.login(ValidationUtils.text(tilLoginEmail), ValidationUtils.text(tilLoginPassword));
         if (d == null) {
-            tilLoginPassword.setError("Email or password is incorrect");
+            tilLoginPassword.setError(db.isGoogleOnly(ValidationUtils.text(tilLoginEmail))
+                    ? "This account uses Google. Tap Continue with Google below."
+                    : "Email or password is incorrect");
             return;
         }
         session.login(SessionManager.ROLE_DOCTOR, d.id, d.name);
@@ -74,6 +77,36 @@ public class DoctorAuthActivity extends AuthBaseActivity {
         new AlertsManager(this).add(SessionManager.ROLE_DOCTOR, id, "Verification pending",
                 "An administrator will verify your account. You'll appear in the doctor directory once approved.");
         openSetup();
+    }
+
+    @Override
+    protected String googleNote(boolean login) {
+        return login ? "Signed up with Google before? Pick the same account."
+                : "New doctors joining with Google still need admin verification.";
+    }
+
+    @Override
+    protected void onGoogleAccount(GoogleAuthHelper.GoogleAccount account) {
+        GoogleSignInResult r = db.signInWithGoogle(account.googleId, account.email, account.name, account.emailVerified);
+        if (!r.ok()) {
+            showGoogleError(r.error);
+            return;
+        }
+        session.login(SessionManager.ROLE_DOCTOR, r.id, r.name, SessionManager.PROVIDER_GOOGLE);
+        if (r.created) {
+            new AlertsManager(this).add(SessionManager.ROLE_DOCTOR, r.id, "Verification pending",
+                    "You joined with Google. Finish your profile; an administrator will verify your account "
+                            + "before patients can book you.");
+            openSetup();
+            return;
+        }
+        if (r.linked) toast("Google is now linked to your account");
+        Doctor d = db.getById(r.id);
+        if (d != null && d.isProfileComplete()) {
+            UiUtils.openFresh(this, DoctorDashboard.class);
+        } else {
+            openSetup();
+        }
     }
 
     private void openSetup() {

@@ -17,7 +17,7 @@ import com.medicalzone.app.utils.PasswordUtils;
 public class DBHelperUtils extends SQLiteOpenHelper {
     private static final String DB_NAME = "medicalzone.db";
     /** v1: initial schema. v2: reports.source + reports.extracted_text (paper report scanning). */
-    private static final int DB_VERSION = 2;
+    private static final int DB_VERSION = 3;
 
     public static final String T_PATIENTS = "patients";
     public static final String T_DOCTORS = "doctors";
@@ -61,11 +61,13 @@ public class DBHelperUtils extends SQLiteOpenHelper {
     public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE patients (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, "
                 + "email TEXT NOT NULL UNIQUE, phone TEXT, password TEXT NOT NULL, age INTEGER DEFAULT 0, "
-                + "gender TEXT, blood_group TEXT, address TEXT, allergies TEXT, created_at TEXT)");
+                + "gender TEXT, blood_group TEXT, address TEXT, allergies TEXT, created_at TEXT, "
+                + "google_id TEXT, auth_provider TEXT DEFAULT 'email')");
         db.execSQL("CREATE TABLE doctors (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, "
                 + "email TEXT NOT NULL UNIQUE, phone TEXT, password TEXT NOT NULL, specialization TEXT, "
                 + "qualification TEXT, experience INTEGER DEFAULT 0, fee REAL DEFAULT 0, hospital TEXT, about TEXT, "
-                + "rating REAL DEFAULT 4.5, verified INTEGER DEFAULT 0, created_at TEXT)");
+                + "rating REAL DEFAULT 4.5, verified INTEGER DEFAULT 0, created_at TEXT, "
+                + "google_id TEXT, auth_provider TEXT DEFAULT 'email')");
         db.execSQL("CREATE TABLE admins (id INTEGER PRIMARY KEY AUTOINCREMENT, username TEXT NOT NULL UNIQUE, "
                 + "password TEXT NOT NULL, name TEXT)");
         db.execSQL("CREATE TABLE appointments (id INTEGER PRIMARY KEY AUTOINCREMENT, patient_id INTEGER NOT NULL, "
@@ -96,6 +98,7 @@ public class DBHelperUtils extends SQLiteOpenHelper {
                 + "title TEXT, message TEXT, created_at TEXT, is_read INTEGER DEFAULT 0)");
         db.execSQL("CREATE INDEX idx_appt_doctor_date ON appointments(doctor_id, date)");
         db.execSQL("CREATE INDEX idx_appt_patient ON appointments(patient_id)");
+        createGoogleIndexes(db);
         SeedData.seed(db);
     }
 
@@ -106,6 +109,20 @@ public class DBHelperUtils extends SQLiteOpenHelper {
             db.execSQL("ALTER TABLE reports ADD COLUMN source TEXT DEFAULT 'LAB'");
             db.execSQL("ALTER TABLE reports ADD COLUMN extracted_text TEXT");
         }
+        if (oldVersion < 3) {
+            // v1.2: Google sign-in for patients and doctors
+            db.execSQL("ALTER TABLE patients ADD COLUMN google_id TEXT");
+            db.execSQL("ALTER TABLE patients ADD COLUMN auth_provider TEXT DEFAULT 'email'");
+            db.execSQL("ALTER TABLE doctors ADD COLUMN google_id TEXT");
+            db.execSQL("ALTER TABLE doctors ADD COLUMN auth_provider TEXT DEFAULT 'email'");
+            createGoogleIndexes(db);
+        }
+    }
+
+    /** One Google account can be linked to at most one row per table (NULLs are allowed many times). */
+    private static void createGoogleIndexes(SQLiteDatabase db) {
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_patients_google ON patients(google_id)");
+        db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS idx_doctors_google ON doctors(google_id)");
     }
 
     // ---------- Shared cursor helpers ----------

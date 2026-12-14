@@ -3,4 +3,12 @@
     <string name="app_name">MedicalZone</string>
     <string name="tagline">Doctors, labs and pharmacy in one place</string>
     <string name="medical_disclaimer">MZ Assistant gives general guidance only. It is not a diagnosis. For emergencies call 1122.</string>
+
+    <!--
+        Google sign-in (v1.2). Paste the WEB application OAuth client ID from Google Cloud Console here
+        (APIs & Services > Credentials). It must be the Web client, not the Android client.
+        Until it is replaced, the "Continue with Google" button explains how to set it up.
+        See GOOGLE_SIGNIN_SETUP.md.
+    -->
+    <string name="google_web_client_id" translatable="false">672445751517-o8l88eqj1jshrnonhnlid8hpdqqq16bg.apps.googleusercontent.com</string>
 </resources>

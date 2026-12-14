@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.2: Continue with Google
+
+### Added
+- **Continue with Google** for patients and doctors (sign in and register in one button) using Android Credential Manager
+  - `auth/GoogleAuthHelper.java`: account picker, error messages, `signOut()`
+  - `utils/GoogleTokenUtils.java`: reads ID token claims, checks audience, issuer, expiry and nonce
+  - `database/GoogleAccountLinker.java`: find, link or create the account; blocks one Gmail in two roles
+  - `database/GoogleSignInResult.java`
+  - `res/drawable/ic_google.xml`
+  - `GOOGLE_SIGNIN_SETUP.md`: Google Cloud Console steps
+  - Unit test: `GoogleTokenUtilsTest`
+
+### Changed
+- `activity_auth.xml`: "or" divider, Continue with Google button, progress and caption
+- `AuthBaseActivity`: Google flow, loading state, error dialog, "not set up yet" dialog
+- `PatientAuthActivity`, `DoctorAuthActivity`: handle the Google account; password login tells Google-only users to use Google
+- `AdminLoginActivity`: Google button hidden
+- `PatientDBHelper`, `DoctorDBHelper`: `signInWithGoogle()`, `isGoogleOnly()`
+- `DBHelperUtils`: database version 3, `google_id` + `auth_provider` columns and unique indexes (migrated with `ALTER TABLE`)
+- `SessionManager`: remembers the sign-in provider; logout clears Google credential state
+- `strings.xml`: `google_web_client_id` placeholder
+- `AndroidManifest.xml`: INTERNET permission (used only by Google sign-in)
+- `app/build.gradle.kts`: Credential Manager + Google ID dependencies, version 1.2 (code 3)
+- `README.md`
+
+### Removed
+- Nothing. Email and password login works exactly as before.
+
 ## 1.1: On-device AI
 
 ### Added

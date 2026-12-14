@@ -74,6 +74,24 @@ public class DoctorDBHelper {
         }
     }
 
+    // ---------- Google sign-in ----------
+
+    /** Signs in, links, or registers a doctor with Google. New Google doctors start unverified. */
+    public GoogleSignInResult signInWithGoogle(String googleId, String email, String name, boolean emailVerified) {
+        ContentValues extras = new ContentValues();
+        extras.put("specialization", "");
+        extras.put("verified", 0);
+        extras.put("rating", 4.5f);
+        return GoogleAccountLinker.signIn(helper, DBHelperUtils.T_DOCTORS, DBHelperUtils.T_PATIENTS, "patient",
+                googleId, email, name, emailVerified, extras);
+    }
+
+    /** True when this email belongs to an account that was created with Google only (no password). */
+    public boolean isGoogleOnly(String email) {
+        return GoogleAccountLinker.PROVIDER_GOOGLE.equals(
+                GoogleAccountLinker.providerFor(helper, DBHelperUtils.T_DOCTORS, email));
+    }
+
     public Doctor getById(long id) {
         Cursor c = helper.getReadableDatabase().rawQuery("SELECT * FROM doctors WHERE id = ?",
                 new String[]{String.valueOf(id)});

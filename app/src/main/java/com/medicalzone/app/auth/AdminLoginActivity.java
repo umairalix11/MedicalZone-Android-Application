@@ -28,6 +28,9 @@ public class AdminLoginActivity extends AuthBaseActivity {
         tvDemoHint.setText("Demo admin: admin · admin123");
     }
 
+    /** Admin accounts are created in the database only, so there's no Google option here. */
+    @Override protected boolean googleEnabled() { return false; }
+
     @Override protected String loginTitle() { return "Admin console"; }
     @Override protected String loginSubtitle() { return "Manage doctors, patients and pharmacy stock."; }
     @Override protected String registerTitle() { return loginTitle(); }

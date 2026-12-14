@@ -60,6 +60,20 @@ public class PatientDBHelper {
         }
     }
 
+    // ---------- Google sign-in ----------
+
+    /** Signs in, links, or registers a patient with a Google account. */
+    public GoogleSignInResult signInWithGoogle(String googleId, String email, String name, boolean emailVerified) {
+        return GoogleAccountLinker.signIn(helper, DBHelperUtils.T_PATIENTS, DBHelperUtils.T_DOCTORS, "doctor",
+                googleId, email, name, emailVerified, null);
+    }
+
+    /** True when this email belongs to an account that was created with Google only (no password). */
+    public boolean isGoogleOnly(String email) {
+        return GoogleAccountLinker.PROVIDER_GOOGLE.equals(
+                GoogleAccountLinker.providerFor(helper, DBHelperUtils.T_PATIENTS, email));
+    }
+
     public Patient getById(long id) {
         Cursor c = helper.getReadableDatabase().rawQuery(
                 "SELECT * FROM patients WHERE id = ?", new String[]{String.valueOf(id)});

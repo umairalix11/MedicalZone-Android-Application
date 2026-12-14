@@ -10,8 +10,8 @@ android {
         applicationId = "com.medicalzone.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -41,6 +41,13 @@ dependencies {
 
     // On-device OCR for scanning paper reports (bundled Latin model, works offline)
     implementation("com.google.mlkit:text-recognition:16.0.1")
+
+    // Continue with Google (Credential Manager + Sign in with Google)
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+    // Keeps Kotlin stdlib artifacts aligned (avoids "Duplicate class kotlin..." build errors)
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.9.24"))
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")

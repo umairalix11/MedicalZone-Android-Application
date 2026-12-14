@@ -4,6 +4,7 @@ import android.content.Intent;
 
 import com.medicalzone.app.R;
 import com.medicalzone.app.database.AlertsManager;
+import com.medicalzone.app.database.GoogleSignInResult;
 import com.medicalzone.app.database.LabManager;
 import com.medicalzone.app.database.PatientDBHelper;
 import com.medicalzone.app.models.LabTest;
@@ -39,7 +40,9 @@ public class PatientAuthActivity extends AuthBaseActivity {
         if (!validateLogin()) return;
         Patient p = db.login(ValidationUtils.text(tilLoginEmail), ValidationUtils.text(tilLoginPassword));
         if (p == null) {
-            tilLoginPassword.setError("Email or password is incorrect");
+            tilLoginPassword.setError(db.isGoogleOnly(ValidationUtils.text(tilLoginEmail))
+                    ? "This account uses Google. Tap Continue with Google below."
+                    : "Email or password is incorrect");
             return;
         }
         session.login(SessionManager.ROLE_PATIENT, p.id, p.name);
@@ -64,6 +67,29 @@ public class PatientAuthActivity extends AuthBaseActivity {
         new AlertsManager(this).add(SessionManager.ROLE_PATIENT, id, "Welcome to MedicalZone",
                 "Your account is ready. Book a doctor, order medicines or chat with MZ Assistant anytime.");
         openSetup();
+    }
+
+    @Override
+    protected void onGoogleAccount(GoogleAuthHelper.GoogleAccount account) {
+        GoogleSignInResult r = db.signInWithGoogle(account.googleId, account.email, account.name, account.emailVerified);
+        if (!r.ok()) {
+            showGoogleError(r.error);
+            return;
+        }
+        session.login(SessionManager.ROLE_PATIENT, r.id, r.name, SessionManager.PROVIDER_GOOGLE);
+        if (r.created) {
+            new AlertsManager(this).add(SessionManager.ROLE_PATIENT, r.id, "Welcome to MedicalZone",
+                    "You signed up with Google. Add your phone, age and blood group to finish your profile.");
+            openSetup();
+            return;
+        }
+        if (r.linked) toast("Google is now linked to your account");
+        Patient p = db.getById(r.id);
+        if (p != null && p.isProfileComplete()) {
+            UiUtils.openFresh(this, PatientHomeActivity.class);
+        } else {
+            openSetup();
+        }
     }
 
     private void openSetup() {

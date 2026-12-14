@@ -3,12 +3,14 @@ package com.medicalzone.app.auth;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.ColorRes;
 import androidx.annotation.DrawableRes;
 
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.textfield.TextInputLayout;
 import com.medicalzone.app.BaseActivity;
@@ -23,7 +25,11 @@ public abstract class AuthBaseActivity extends BaseActivity {
     protected MaterialButton btnLogin, btnRegister;
     protected TabLayout tabs;
     protected TextView tvTitle, tvSubtitle, tvDemoHint;
-    private View formLogin, formRegister;
+    protected MaterialButton btnGoogle;
+    protected TextView tvGoogleNote;
+    private View formLogin, formRegister, googleBlock;
+    private ProgressBar progressGoogle;
+    private GoogleAuthHelper google;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,6 +54,11 @@ public abstract class AuthBaseActivity extends BaseActivity {
         tilRegSpecialization = findViewById(R.id.tilRegSpecialization);
         btnLogin = findViewById(R.id.btnLogin);
         btnRegister = findViewById(R.id.btnRegister);
+        googleBlock = findViewById(R.id.googleBlock);
+        btnGoogle = findViewById(R.id.btnGoogle);
+        tvGoogleNote = findViewById(R.id.tvGoogleNote);
+        progressGoogle = findViewById(R.id.progressGoogle);
+        btnGoogle.setIconTint(null); // keep the four Google colours
 
         ValidationUtils.clearErrorsOnType(tilLoginEmail, tilLoginPassword, tilRegName, tilRegEmail,
                 tilRegPhone, tilRegPassword, tilRegConfirm);
@@ -69,7 +80,81 @@ public abstract class AuthBaseActivity extends BaseActivity {
             onRegister();
         });
         setup();
+        if (googleEnabled()) {
+            google = new GoogleAuthHelper(this);
+            btnGoogle.setOnClickListener(v -> startGoogle());
+        } else {
+            googleBlock.setVisibility(View.GONE);
+        }
         showForm(true);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (google != null) google.cancel();
+        super.onDestroy();
+    }
+
+    // ---------- Continue with Google ----------
+
+    /** Admins override this to hide the Google button (admin accounts are not self-service). */
+    protected boolean googleEnabled() { return true; }
+
+    /** Called with the account the user picked. Patient and doctor screens find or create the user. */
+    protected void onGoogleAccount(GoogleAuthHelper.GoogleAccount account) { }
+
+    private void startGoogle() {
+        UiUtils.hideKeyboard(this);
+        if (!GoogleAuthHelper.isConfigured(this)) {
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle("Google sign-in isn't set up yet")
+                    .setMessage("Add a Web OAuth client ID to res/values/strings.xml (google_web_client_id). "
+                            + "Steps are in GOOGLE_SIGNIN_SETUP.md. Email and password sign-in works as usual.")
+                    .setPositiveButton("OK", null)
+                    .show();
+            return;
+        }
+        setGoogleLoading(true);
+        google.signIn(new GoogleAuthHelper.Callback() {
+            @Override
+            public void onSuccess(GoogleAuthHelper.GoogleAccount account) {
+                setGoogleLoading(false);
+                onGoogleAccount(account);
+            }
+
+            @Override
+            public void onCancelled() {
+                setGoogleLoading(false);
+            }
+
+            @Override
+            public void onError(String message) {
+                setGoogleLoading(false);
+                showGoogleError(message);
+            }
+        });
+    }
+
+    private void setGoogleLoading(boolean loading) {
+        btnGoogle.setEnabled(!loading);
+        btnLogin.setEnabled(!loading);
+        btnRegister.setEnabled(!loading);
+        btnGoogle.setText(loading ? "Connecting to Google..." : "Continue with Google");
+        progressGoogle.setVisibility(loading ? View.VISIBLE : View.GONE);
+    }
+
+    protected void showGoogleError(String message) {
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Couldn't continue with Google")
+                .setMessage(message)
+                .setPositiveButton("OK", null)
+                .show();
+    }
+
+    /** Caption under the Google button; doctors add a verification note. */
+    protected String googleNote(boolean login) {
+        return login ? "Signed up with Google before? Pick the same account."
+                : "No password needed. We use your Google name and email.";
     }
 
     protected void setHeader(@DrawableRes int icon, @ColorRes int tint, @ColorRes int bg) {
@@ -89,6 +174,7 @@ public abstract class AuthBaseActivity extends BaseActivity {
         show.animate().alpha(1f).translationY(0f).setDuration(260).start();
         tvTitle.setText(login ? loginTitle() : registerTitle());
         tvSubtitle.setText(login ? loginSubtitle() : registerSubtitle());
+        tvGoogleNote.setText(googleNote(login));
     }
 
     /** Validates the shared register fields. */

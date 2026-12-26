@@ -17,7 +17,7 @@ import com.medicalzone.app.utils.PasswordUtils;
 public class DBHelperUtils extends SQLiteOpenHelper {
     private static final String DB_NAME = "medicalzone.db";
     /** v1: initial schema. v2: reports.source + reports.extracted_text (paper report scanning). */
-    private static final int DB_VERSION = 3;
+    private static final int DB_VERSION = 4;
 
     public static final String T_PATIENTS = "patients";
     public static final String T_DOCTORS = "doctors";
@@ -99,6 +99,7 @@ public class DBHelperUtils extends SQLiteOpenHelper {
         db.execSQL("CREATE INDEX idx_appt_doctor_date ON appointments(doctor_id, date)");
         db.execSQL("CREATE INDEX idx_appt_patient ON appointments(patient_id)");
         createGoogleIndexes(db);
+        createMedicinePhotos(db);
         SeedData.seed(db);
     }
 
@@ -117,6 +118,12 @@ public class DBHelperUtils extends SQLiteOpenHelper {
             db.execSQL("ALTER TABLE doctors ADD COLUMN auth_provider TEXT DEFAULT 'email'");
             createGoogleIndexes(db);
         }
+        if (oldVersion < 4) createMedicinePhotos(db);
+    }
+
+    private static void createMedicinePhotos(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE medicine_photos (medicine_id INTEGER PRIMARY KEY, image BLOB NOT NULL, "
+                + "FOREIGN KEY(medicine_id) REFERENCES medicines(id) ON DELETE CASCADE)");
     }
 
     /** One Google account can be linked to at most one row per table (NULLs are allowed many times). */

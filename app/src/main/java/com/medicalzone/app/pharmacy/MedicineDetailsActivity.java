@@ -16,6 +16,7 @@ import com.medicalzone.app.database.MedicineManager;
 import com.medicalzone.app.models.Medicine;
 import com.medicalzone.app.utils.Constants;
 import com.medicalzone.app.utils.UiUtils;
+import com.medicalzone.app.utils.MedicinePhotos;
 
 /** Product page: dosage, pricing, stock and a quantity stepper. */
 public class MedicineDetailsActivity extends BaseActivity {
@@ -38,6 +39,7 @@ public class MedicineDetailsActivity extends BaseActivity {
         }
 
         UiUtils.bindCategoryIcon(findViewById(R.id.detailIconWrap), findViewById(R.id.detailIcon), medicine.category);
+        MedicinePhotos.bind(findViewById(R.id.detailPhoto), medicine, true);
         ((TextView) findViewById(R.id.tvDetailCategory)).setText(medicine.category);
         findViewById(R.id.tvDetailRx).setVisibility(medicine.requiresRx ? View.VISIBLE : View.GONE);
         ((TextView) findViewById(R.id.tvDetailName)).setText(medicine.name);

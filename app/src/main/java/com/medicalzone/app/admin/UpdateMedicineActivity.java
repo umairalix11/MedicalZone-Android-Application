@@ -56,7 +56,7 @@ public class UpdateMedicineActivity extends MedicineFormActivity {
     @Override
     protected void onSave() {
         if (!read(medicine)) return;
-        inventory.update(medicine);
+        if (!saveWithPhoto(medicine, false)) return;
         toast("Saved");
         finish();
     }

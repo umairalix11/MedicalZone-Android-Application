@@ -69,6 +69,69 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="22dp"
                 android:text="Product" />
+            <TextView
+                style="@style/Text.MZ.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Medicine photo" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="152dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_rounded_12"
+                android:backgroundTint="@color/tint_teal_bg">
+
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_image" />
+
+                <ImageView
+                    android:id="@+id/medicinePhotoPreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_rounded_12"
+                    android:backgroundTint="@color/white"
+                    android:contentDescription="@null"
+                    android:scaleType="fitCenter"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/medicinePhotoStatus"
+                style="@style/Text.MZ.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnChooseMedicinePhoto"
+                    style="@style/Widget.MZ.Button.Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Choose photo" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRemoveMedicinePhoto"
+                    style="@style/Widget.MZ.Button.Text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="Remove"
+                    android:visibility="gone" />
+            </LinearLayout>
+
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/tilMedName"
                 android:layout_width="match_parent"

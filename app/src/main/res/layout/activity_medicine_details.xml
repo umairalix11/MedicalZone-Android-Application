@@ -35,6 +35,16 @@
                     android:layout_gravity="center"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_pill" />
+            <ImageView
+                android:id="@+id/detailPhoto"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/bg_rounded_12"
+                android:backgroundTint="@color/white"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter"
+                android:visibility="gone" />
+
             </FrameLayout>
 
             <LinearLayout

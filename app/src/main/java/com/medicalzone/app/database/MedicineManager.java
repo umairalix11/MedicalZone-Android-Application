@@ -178,6 +178,13 @@ public class MedicineManager {
         }
     }
 
+    public byte[] getPhoto(long id) {
+        try (Cursor c = helper.getReadableDatabase().rawQuery(
+                "SELECT image FROM medicine_photos WHERE medicine_id = ?", new String[]{String.valueOf(id)})) {
+            return c.moveToFirst() ? c.getBlob(0) : null;
+        }
+    }
+
     static Medicine map(Cursor c) {
         Medicine m = new Medicine();
         m.id = DBHelperUtils.lng(c, "id");

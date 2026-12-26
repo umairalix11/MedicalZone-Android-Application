@@ -17,7 +17,7 @@ public class AddInventoryActivity extends MedicineFormActivity {
     protected void onSave() {
         Medicine m = new Medicine();
         if (!read(m)) return;
-        inventory.add(m);
+        if (!saveWithPhoto(m, true)) return;
         toast(m.name + " added to inventory");
         finish();
     }

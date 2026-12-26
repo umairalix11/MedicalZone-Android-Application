@@ -14,6 +14,7 @@ import com.google.android.material.button.MaterialButton;
 import com.medicalzone.app.R;
 import com.medicalzone.app.models.Medicine;
 import com.medicalzone.app.utils.UiUtils;
+import com.medicalzone.app.utils.MedicinePhotos;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,6 +54,8 @@ public class MedicineAdapter extends RecyclerView.Adapter<MedicineAdapter.Holder
         h.rx.setVisibility(m.requiresRx ? View.VISIBLE : View.GONE);
         UiUtils.bindCategoryIcon(h.iconWrap, h.icon, m.category);
 
+        MedicinePhotos.bind(h.photo, m, true);
+
         int color;
         if (m.isOutOfStock()) {
             h.stock.setText("Out of stock");
@@ -76,7 +79,7 @@ public class MedicineAdapter extends RecyclerView.Adapter<MedicineAdapter.Holder
 
     static class Holder extends RecyclerView.ViewHolder {
         final TextView name, dosage, price, stock, rx;
-        final ImageView icon;
+        final ImageView icon, photo;
         final View iconWrap;
         final MaterialButton add;
 
@@ -88,6 +91,7 @@ public class MedicineAdapter extends RecyclerView.Adapter<MedicineAdapter.Holder
             stock = v.findViewById(R.id.tvMedStock);
             rx = v.findViewById(R.id.tvMedRx);
             icon = v.findViewById(R.id.medIcon);
+            photo = v.findViewById(R.id.medPhoto);
             iconWrap = v.findViewById(R.id.medIconWrap);
             add = v.findViewById(R.id.btnAddMed);
         }

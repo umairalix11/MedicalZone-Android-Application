@@ -20,6 +20,7 @@ import com.medicalzone.app.models.Doctor;
 import com.medicalzone.app.utils.DateUtils;
 import com.medicalzone.app.utils.SessionManager;
 import com.medicalzone.app.utils.UiUtils;
+import com.medicalzone.app.utils.ProfilePhotos;
 
 import java.util.List;
 
@@ -41,7 +42,7 @@ public class DoctorDashboard extends BaseActivity {
         db = new DoctorDBHelper(this);
         alerts = new AlertsManager(this);
 
-        findViewById(R.id.tvDocAvatar).setOnClickListener(v -> startActivity(new Intent(this, DoctorProfileSetup.class)));
+        findViewById(R.id.docAvatarButton).setOnClickListener(v -> startActivity(new Intent(this, DoctorProfileSetup.class)));
         findViewById(R.id.statPatients).setOnClickListener(v -> startActivity(new Intent(this, PatientsActivity.class)));
         findViewById(R.id.btnDocNotifications).setOnClickListener(v ->
                 startActivity(new Intent(this, com.medicalzone.app.patient.NotificationsActivity.class)));
@@ -98,7 +99,7 @@ public class DoctorDashboard extends BaseActivity {
         ((TextView) findViewById(R.id.tvDocGreeting)).setText(DateUtils.greeting() + ",");
         ((TextView) findViewById(R.id.tvDocName)).setText(d.displayName());
         ((TextView) findViewById(R.id.tvDocSpec)).setText(d.specialization + " · " + d.hospital);
-        ((TextView) findViewById(R.id.tvDocAvatar)).setText(UiUtils.initials(d.name));
+        ProfilePhotos.bind(findViewById(R.id.tvDocAvatar), ProfilePhotos.Role.DOCTOR, d.id, d.name);
         findViewById(R.id.bannerVerify).setVisibility(d.verified ? View.GONE : View.VISIBLE);
         refreshStats();
         refreshList();

@@ -17,7 +17,7 @@ import com.medicalzone.app.utils.PasswordUtils;
 public class DBHelperUtils extends SQLiteOpenHelper {
     private static final String DB_NAME = "medicalzone.db";
     /** v1: initial schema. v2: reports.source + reports.extracted_text (paper report scanning). */
-    private static final int DB_VERSION = 4;
+    private static final int DB_VERSION = 5;
 
     public static final String T_PATIENTS = "patients";
     public static final String T_DOCTORS = "doctors";
@@ -100,6 +100,7 @@ public class DBHelperUtils extends SQLiteOpenHelper {
         db.execSQL("CREATE INDEX idx_appt_patient ON appointments(patient_id)");
         createGoogleIndexes(db);
         createMedicinePhotos(db);
+        createProfilePhotos(db);
         SeedData.seed(db);
     }
 
@@ -119,6 +120,14 @@ public class DBHelperUtils extends SQLiteOpenHelper {
             createGoogleIndexes(db);
         }
         if (oldVersion < 4) createMedicinePhotos(db);
+        if (oldVersion < 5) createProfilePhotos(db);
+    }
+
+    private static void createProfilePhotos(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE patient_photos (profile_id INTEGER PRIMARY KEY, image BLOB NOT NULL, "
+                + "FOREIGN KEY(profile_id) REFERENCES patients(id) ON DELETE CASCADE)");
+        db.execSQL("CREATE TABLE doctor_photos (profile_id INTEGER PRIMARY KEY, image BLOB NOT NULL, "
+                + "FOREIGN KEY(profile_id) REFERENCES doctors(id) ON DELETE CASCADE)");
     }
 
     private static void createMedicinePhotos(SQLiteDatabase db) {

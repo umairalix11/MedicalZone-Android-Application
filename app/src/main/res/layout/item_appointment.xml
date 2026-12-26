@@ -67,6 +67,22 @@
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
 
+                    <FrameLayout
+                        android:id="@+id/apptAvatarWrap"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginEnd="8dp"
+                        android:visibility="gone">
+                        <TextView
+                            android:id="@+id/tvApptAvatar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:textSize="12sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
+
                     <TextView
                         android:id="@+id/tvApptName"
                         style="@style/Text.MZ.Title"

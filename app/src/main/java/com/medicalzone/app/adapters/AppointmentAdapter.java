@@ -1,5 +1,6 @@
 package com.medicalzone.app.adapters;
 
+import com.medicalzone.app.utils.ProfilePhotos;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -62,9 +63,12 @@ public class AppointmentAdapter extends RecyclerView.Adapter<AppointmentAdapter.
         UiUtils.bindStatus(h.status, a.status);
 
         if (mode == MODE_PATIENT) {
+            h.itemView.findViewById(R.id.apptAvatarWrap).setVisibility(View.GONE);
             h.name.setText(a.doctorName);
             h.sub.setText(a.specialization + " · " + UiUtils.money(a.fee));
         } else {
+            h.itemView.findViewById(R.id.apptAvatarWrap).setVisibility(View.VISIBLE);
+            ProfilePhotos.bind(h.itemView.findViewById(R.id.tvApptAvatar), ProfilePhotos.Role.PATIENT, a.patientId, a.patientName);
             h.name.setText(a.patientName);
             StringBuilder sb = new StringBuilder();
             if (a.patientAge > 0) sb.append(a.patientAge).append(" yrs");

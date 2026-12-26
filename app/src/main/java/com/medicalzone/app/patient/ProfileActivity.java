@@ -1,5 +1,6 @@
 package com.medicalzone.app.patient;
 
+import com.medicalzone.app.utils.ProfilePhotos;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -50,7 +51,7 @@ public class ProfileActivity extends BaseActivity {
         super.onResume();
         Patient p = db.getById(userId());
         if (p == null) return;
-        UiUtils.bindAvatar(findViewById(R.id.tvProfileAvatar), p.name);
+        ProfilePhotos.bind(findViewById(R.id.tvProfileAvatar), ProfilePhotos.Role.PATIENT, p.id, p.name);
         ((TextView) findViewById(R.id.tvProfileName)).setText(p.name);
         ((TextView) findViewById(R.id.tvProfileEmail)).setText(p.email);
         ((TextView) findViewById(R.id.tvStatAge)).setText(p.age > 0 ? String.valueOf(p.age) : "–");

@@ -20,13 +20,17 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvDoctorAvatar"
+            <FrameLayout
                 android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:gravity="center"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:layout_height="56dp">
+                <TextView
+                    android:id="@+id/tvDoctorAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
 
             <LinearLayout
                 android:layout_width="0dp"

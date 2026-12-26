@@ -1,5 +1,6 @@
 package com.medicalzone.app.adapters;
 
+import com.medicalzone.app.utils.ProfilePhotos;
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -48,7 +49,7 @@ public class AdminDoctorAdapter extends RecyclerView.Adapter<AdminDoctorAdapter.
     @Override
     public void onBindViewHolder(@NonNull Holder h, int position) {
         Doctor d = items.get(position);
-        UiUtils.bindAvatar(h.avatar, d.name);
+        ProfilePhotos.bind(h.avatar, ProfilePhotos.Role.DOCTOR, d.id, d.name);
         h.name.setText(d.displayName());
         h.meta.setText(d.specialization + " · " + d.experience + " yrs · " + UiUtils.money(d.fee));
         h.email.setText(d.email);

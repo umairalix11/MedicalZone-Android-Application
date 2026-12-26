@@ -26,13 +26,17 @@
             android:paddingStart="24dp"
             android:paddingEnd="24dp">
 
-            <TextView
-                android:id="@+id/tvSheetAvatar"
+            <FrameLayout
                 android:layout_width="60dp"
-                android:layout_height="60dp"
-                android:gravity="center"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:layout_height="60dp">
+                <TextView
+                    android:id="@+id/tvSheetAvatar"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </FrameLayout>
 
             <LinearLayout
                 android:layout_width="0dp"

@@ -28,13 +28,17 @@
                 android:paddingTop="8dp"
                 android:paddingBottom="8dp">
 
-                <TextView
-                    android:id="@+id/tvSetupAvatar"
+                <FrameLayout
                     android:layout_width="64dp"
-                    android:layout_height="64dp"
-                    android:gravity="center"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:layout_height="64dp">
+                    <TextView
+                        android:id="@+id/tvSetupAvatar"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -56,6 +60,14 @@
                         android:text="Doctors see this when you book, so keep it accurate." />
                 </LinearLayout>
             </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnProfilePhoto"
+                style="@style/Widget.MZ.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Manage profile photo" />
 
             <TextView
                 style="@style/Text.MZ.Overline"

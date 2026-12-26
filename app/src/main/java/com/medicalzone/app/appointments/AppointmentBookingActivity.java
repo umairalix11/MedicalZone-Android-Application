@@ -1,5 +1,6 @@
 package com.medicalzone.app.appointments;
 
+import com.medicalzone.app.utils.ProfilePhotos;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
@@ -110,7 +111,7 @@ public class AppointmentBookingActivity extends BaseActivity {
         dialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
         dialog.getBehavior().setSkipCollapsed(true);
 
-        UiUtils.bindAvatar(v.findViewById(R.id.tvSheetAvatar), doctor.name);
+        ProfilePhotos.bind(v.findViewById(R.id.tvSheetAvatar), ProfilePhotos.Role.DOCTOR, doctor.id, doctor.name);
         ((TextView) v.findViewById(R.id.tvSheetDoctor)).setText(doctor.displayName());
         ((TextView) v.findViewById(R.id.tvSheetSpec)).setText(doctor.specialization + " · " + doctor.experience + " yrs");
         ((TextView) v.findViewById(R.id.tvSheetFee)).setText(UiUtils.money(doctor.fee));

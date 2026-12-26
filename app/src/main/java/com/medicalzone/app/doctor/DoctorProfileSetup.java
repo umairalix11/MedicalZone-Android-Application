@@ -1,5 +1,7 @@
 package com.medicalzone.app.doctor;
 
+import com.medicalzone.app.utils.ProfilePhotos;
+import com.medicalzone.app.utils.ProfilePhotoEditor;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 
@@ -15,6 +17,12 @@ import com.medicalzone.app.utils.ValidationUtils;
 
 /** Credentials, specialization, fee and bio for the physician's public profile. */
 public class DoctorProfileSetup extends BaseActivity {
+    private final ProfilePhotoEditor photoEditor = new ProfilePhotoEditor(this);
+
+    @Override protected void onResume() {
+        super.onResume();
+        photoEditor.refresh();
+    }
     private DoctorDBHelper db;
     private Doctor doctor;
     private boolean firstTime;
@@ -48,7 +56,7 @@ public class DoctorProfileSetup extends BaseActivity {
         actSpec.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, Constants.SPECIALIZATIONS));
         ValidationUtils.clearErrorsOnType(tilName, tilPhone, tilQualification, tilExperience, tilFee, tilHospital);
 
-        UiUtils.bindAvatar(findViewById(R.id.tvDoctorSetupAvatar), doctor.name);
+        photoEditor.attach(findViewById(R.id.tvDoctorSetupAvatar), ProfilePhotos.Role.DOCTOR, doctor.id, doctor.name);
         ValidationUtils.setText(tilName, doctor.name);
         ValidationUtils.setText(tilPhone, doctor.phone);
         actSpec.setText(doctor.specialization, false);

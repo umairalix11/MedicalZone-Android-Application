@@ -1,5 +1,6 @@
 package com.medicalzone.app.adapters;
 
+import com.medicalzone.app.utils.ProfilePhotos;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -44,7 +45,7 @@ public class DoctorAdapter extends RecyclerView.Adapter<DoctorAdapter.Holder> {
     @Override
     public void onBindViewHolder(@NonNull Holder h, int position) {
         Doctor d = items.get(position);
-        UiUtils.bindAvatar(h.avatar, d.name);
+        ProfilePhotos.bind(h.avatar, ProfilePhotos.Role.DOCTOR, d.id, d.name);
         h.name.setText(d.displayName());
         h.spec.setText(d.specialization);
         h.hospital.setText(d.qualification + (d.hospital.isEmpty() ? "" : " · " + d.hospital));

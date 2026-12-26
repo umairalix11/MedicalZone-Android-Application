@@ -31,13 +31,17 @@
                     android:orientation="vertical"
                     android:padding="20dp">
 
-                    <TextView
-                        android:id="@+id/tvProfileAvatar"
+                    <FrameLayout
                         android:layout_width="80dp"
-                        android:layout_height="80dp"
-                        android:gravity="center"
-                        android:textSize="26sp"
-                        android:textStyle="bold" />
+                        android:layout_height="80dp">
+                        <TextView
+                            android:id="@+id/tvProfileAvatar"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:textSize="26sp"
+                            android:textStyle="bold" />
+                    </FrameLayout>
 
                     <TextView
                         android:id="@+id/tvProfileName"

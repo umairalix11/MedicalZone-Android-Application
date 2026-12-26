@@ -1,5 +1,7 @@
 package com.medicalzone.app.patient;
 
+import com.medicalzone.app.utils.ProfilePhotos;
+import com.medicalzone.app.utils.ProfilePhotoEditor;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -20,6 +22,12 @@ import com.medicalzone.app.utils.ValidationUtils;
 
 /** First-run and edit screen for the patient's personal health profile. */
 public class PatientProfileSetup extends BaseActivity {
+    private final ProfilePhotoEditor photoEditor = new ProfilePhotoEditor(this);
+
+    @Override protected void onResume() {
+        super.onResume();
+        photoEditor.refresh();
+    }
     private PatientDBHelper db;
     private Patient patient;
     private boolean firstTime;
@@ -66,7 +74,7 @@ public class PatientProfileSetup extends BaseActivity {
         if ("Female".equals(patient.gender)) chipGender.check(R.id.chipFemale);
         else if ("Other".equals(patient.gender)) chipGender.check(R.id.chipOther);
         else if ("Male".equals(patient.gender)) chipGender.check(R.id.chipMale);
-        UiUtils.bindAvatar(avatar, patient.name);
+        photoEditor.attach(avatar, ProfilePhotos.Role.PATIENT, patient.id, patient.name);
 
         // The avatar initials follow the name as it is typed.
         if (tilName.getEditText() != null) {
@@ -74,7 +82,7 @@ public class PatientProfileSetup extends BaseActivity {
                 @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
                 @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
                 @Override public void afterTextChanged(Editable s) {
-                    UiUtils.bindAvatar(avatar, s.length() == 0 ? patient.name : s.toString());
+                    photoEditor.setName(s.length() == 0 ? patient.name : s.toString());
                 }
             });
         }
